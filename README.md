@@ -12,7 +12,7 @@ I typed `@Imagine a flying car`. Here’s how **GPT-6.3 Astra Pro** “imagined�
 
 *Obviously, this isn’t how I imagined a flying car.*
 
-I never mentioned rotors. The model put four on the roof. **What did you picture?**
+I never mentioned rotors. The model put four on the roof. **What would you picture?**
 
 ## Try it
 
