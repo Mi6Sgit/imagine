@@ -48,15 +48,27 @@ The [manifest](plugin.json) lists the plugin as **Imagine Visual Briefs** in Cre
 
 ### Standalone skill for Codex
 
-Review the [skill instructions](skills/imagine/SKILL.md) and [optional Python helper](skills/imagine/scripts/prepare.py) before running them. In Codex with the skill installer, enter this prompt.
+Paste this into **Codex**.
 
 ```text
-$skill-installer install https://github.com/Mi6Sgit/imagine/tree/main/skills/imagine
+$skill-installer skills/imagine from Mi6Sgit/imagine
 ```
 
-For a manual Codex installation, copy the entire [imagine folder](skills/imagine) to `~/.agents/skills/imagine` for personal use or `.agents/skills/imagine` inside a project. Keep its subdirectories intact. Avoid overwriting an existing installation. Other clients can use the same folder if they support the Agent Skills format.
+Review the [skill instructions](skills/imagine/SKILL.md) and [optional Python helper](skills/imagine/scripts/prepare.py) before running them. Once installed, try `$imagine a flying car`.
 
-Invoke `$imagine` in Codex. In ChatGPT, select `@imagine` where the skill is already available. Publishing the source here does not install it into a ChatGPT account. The skill asks for explicit use and disables automatic invocation in clients that honor its [invocation policy](skills/imagine/agents/openai.yaml).
+<details>
+<summary>Manual installation</summary>
+
+Copy the entire [imagine folder](skills/imagine) to one of these locations.
+
+- For your account, use `~/.agents/skills/imagine`.
+- For one project, use `.agents/skills/imagine` in the project root.
+
+Keep the subdirectories intact and avoid overwriting an existing installation. Other clients that support Agent Skills can use the same folder.
+
+</details>
+
+In clients that honor the [invocation policy](skills/imagine/agents/openai.yaml), Imagine runs only when you ask. For ChatGPT, [install the plugin](#chatgpt-plugin) separately or select `@imagine` if it’s already available.
 
 ## What you need
 
