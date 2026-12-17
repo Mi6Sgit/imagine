@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+# Local project outputs
+/outputs/
+/frames/
+/visual-brief.md
+*.mp4
+*.webm
+*.mov
+*.zip
