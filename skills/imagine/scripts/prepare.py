@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Check seven local assets, extract chosen moments and start a linked visual brief."""
+"""Check selected media, extract chosen moments and draft a linked visual brief."""
 import argparse
 import hashlib
 import math
-from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 STEMS = ("01-look", "02-use", "03-alternative", "04-failure", "05-polish",
          "06-normal", "07-interaction")
 STILLS = {".png", ".jpg", ".jpeg", ".webp"}
 CLIPS = {".mp4", ".webm", ".mov"}
+ROLES = tuple(stem[:2] for stem in STEMS)
 
 
-def find_assets(folder):
+def find_assets(folder, roles):
     seen = {}
     for i, stem in enumerate(STEMS):
+        if stem[:2] not in roles:
+            continue
         allowed = STILLS if i < 5 else CLIPS
         matches = [p for p in folder.iterdir() if p.stem == stem and
                    p.suffix.lower() in allowed and p.is_file() and not p.is_symlink()]
@@ -59,42 +63,100 @@ def extract(path, times, destination):
         links.append(f"[{stamp}s](frames/{name})")
     if len(frames) == 1:
         raise ValueError(f"All three frames of {path.name} match. Check motion and timing.")
-    return " · ".join(links)
+    return links
 
 
-def prepare(folder, normal, interaction):
+def prompt_note(path, include_prompts):
+    sidecar = path.with_suffix(".prompt.txt")
+    if not include_prompts or (not sidecar.is_symlink() and not sidecar.exists()):
+        return "**Prompt or source** — [Actual prompt and references, or source and method.]"
+    if sidecar.is_symlink() or not sidecar.is_file():
+        raise ValueError(f"Use a regular prompt file for {path.name}")
+    value = sidecar.read_text(encoding="utf-8")
+    if not value.strip():
+        raise ValueError(f"Empty prompt for {path.name}")
+    # Indent as literal Markdown so multi-line prompts cannot inject links or headings.
+    block = "\n".join("        " + line for line in value.splitlines())
+    return "**Submitted prompt**\n\n" + block + "\n"
+
+
+def render_brief(template, roles, values):
+    # Each template bullet owns its nested prompt or timestamp lines.
+    result = []
+    enabled = True
+    for line in template.splitlines():
+        if line.startswith("## "):
+            enabled = True
+            if line == "## Pictures" and not set(roles).intersection(ROLES[:5]):
+                continue
+            if line == "## Video notes" and not set(roles).intersection(ROLES[5:]):
+                continue
+        match = re.match(r"^- [*][*](\d{2}) · ", line)
+        if match:
+            enabled = match[1] in roles
+        if enabled or not line:
+            # Single pass preserves placeholder-like text inside imported prompts.
+            result.append(re.sub(r"{{([0-9a-z-]+)}}", lambda m: values[m[1]], line))
+    return "\n".join(result).strip() + "\n"
+
+
+def prepare(folder, normal, interaction, roles=ROLES, prompts=False):
+    if not roles or len(set(roles)) != len(roles) or not set(roles).issubset(ROLES):
+        raise ValueError("Give distinct roles from 01 through 07")
+    times = {"06": normal, "07": interaction}
+    for role, option in (("06", "--normal"), ("07", "--interaction")):
+        if role in roles and times[role] is None:
+            raise ValueError(f"Give three times with {option} for {role}")
+        if role not in roles and times[role] is not None:
+            raise ValueError(f"Remove {option} or include {role} in --only")
     brief, frames = folder / "visual-brief.md", folder / "frames"
     if any(p.exists() or p.is_symlink() for p in (brief, frames)):
         raise ValueError("Existing brief or frames. Use a fresh revision folder.")
-    paths = list(find_assets(folder))
+    paths = list(find_assets(folder, roles))
     template = Path(__file__).resolve().parents[1] / "references" / "visual-brief.md"
     text = template.read_text(encoding="utf-8")
+    values = {}
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         staging = Path(tmp) / "frames"
-        staging.mkdir()
-        for i, path in enumerate(paths, 1):
+        for path in paths:
+            role = path.stem[:2]
             decode(path, "-f", "null", "-")
-            links = f"[{path.name}]({path.name})"
-            if i >= 6:
-                links += " · " + extract(path, normal if i == 6 else interaction, staging)
-            text = text.replace("{{%02d}}" % i, links)
-        staging.rename(frames)
+            values[role] = f"[{path.name}]({path.name})"
+            if role in times:
+                staging.mkdir(exist_ok=True)
+                links = extract(path, times[role], staging)
+                for i, link in enumerate(links, 1):
+                    values[f"{role}-{i}"] = link
+            else:
+                values[f"{role}-prompt"] = prompt_note(path, prompts)
+        draft = render_brief(text, roles, values)
         with brief.open("x", encoding="utf-8") as f:
-            f.write(text)
-    print(f"Inspect the six frames and complete the draft at {brief}")
+            try:
+                f.write(draft)
+                f.flush()
+                if staging.exists():
+                    staging.rename(frames)
+            except OSError:
+                brief.unlink()
+                raise
+    print(f"Inspect the selected media and complete the draft at {brief}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, help="Fresh folder with the seven numbered media files")
+    parser.add_argument("folder", type=Path, help="Fresh folder containing the selected media")
+    parser.add_argument("--only", nargs="+", choices=ROLES, default=ROLES,
+                        help="Include only these role numbers, e.g. 01 03 05")
+    parser.add_argument("--prompts", action="store_true",
+                        help="Include reviewed UTF-8 <still-stem>.prompt.txt files if present")
     for key in ("normal", "interaction"):
-        parser.add_argument("--" + key, type=float, nargs=3, required=True,
+        parser.add_argument("--" + key, type=float, nargs=3,
                             metavar=("BEFORE", "DURING", "AFTER"), help="Times in seconds")
     args = parser.parse_args()
     if not shutil.which("ffmpeg"):
         parser.error("FFmpeg is required for automatic extraction.")
     try:
-        prepare(args.folder.resolve(), args.normal, args.interaction)
+        prepare(args.folder.resolve(), args.normal, args.interaction, args.only, args.prompts)
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         parser.error(str(exc))
 

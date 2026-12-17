@@ -1,7 +1,6 @@
 interface:
-  display_name: Imagine
-  short_description: Explore a project in five stills and two short clips
-  default_prompt: Imagine this project with $imagine and save the visuals and brief
-    for later.
+  display_name: "Imagine"
+  short_description: "Explore any idea with visuals and a reusable brief"
+  default_prompt: "Use $imagine to show how you picture my project, compare alternatives and save a visual brief."
 policy:
   allow_implicit_invocation: false
