@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "imagine-visual-briefs",
-  "version": "1.0.0",
-  "description": "Explore a design in five stills and two short clips, then revisit decisions using a linked visual brief.",
+  "version": "1.1.0",
+  "description": "Show how an idea could look, work or unfold. Explore alternatives and save a visual brief with prompts and key moments.",
   "author": {
     "name": "Mi6Sgit",
     "url": "https://github.com/Mi6Sgit"
@@ -15,18 +15,18 @@
     "com.openai": {
       "interface": {
         "displayName": "Imagine Visual Briefs",
-        "shortDescription": "Five stills and two clips",
-        "longDescription": "What does a flying car look like? You might picture folding wings. Someone else might put four rotors on the roof. Imagine helps designers, builders and teams spot those assumptions before committing to a design.\n\nAsk Imagine to explore a project. It separates requirements from suggestions and creates five views covering appearance, use, an alternative, a failure and a refinement. Two short clips show normal use and a moment that depends on timing. A visual brief links decisions to the stills and timestamped frames. Reopen it later to review or revise a specific choice.\n\nMedia creation depends on the image, video or rendering tools available in your session. If a step is unavailable, Imagine flags missing outputs. Keep the brief and media together and provide access again in later sessions. Simulations illustrate a design and cannot establish real-world performance.",
+        "shortDescription": "Explore an idea visually",
+        "longDescription": "What do you picture when someone says flying car? Imagine draws on your project and relevant knowledge to show one interpretation, explore an alternative and reveal what could go wrong. Try it for a room, an object, a service, an app or an abstract idea.\n\nA full exploration includes five pictures and two short clips. Choose a smaller set or a draft plan as needed. A reusable brief separates your decisions from AI proposals, records available image prompts or sources and links key video moments to concrete improvements.\n\nMedia creation depends on the tools available in your session. Simulations illustrate possibilities. Keep the brief and media together and make them accessible for later review.",
         "developerName": "Mi6Sgit",
         "category": "Creativity",
-        "capabilities": ["Compare design alternatives", "Visualize interactions", "Link decisions to video frames", "Reopen a visual brief"],
+        "capabilities": ["Visualize an idea", "Compare design alternatives", "Review key moments", "Reopen a visual brief"],
         "websiteURL": "https://github.com/Mi6Sgit/imagine",
         "supportURL": "https://github.com/Mi6Sgit/imagine/issues",
         "privacyPolicyURL": "https://github.com/Mi6Sgit/imagine/blob/main/PRIVACY.md",
         "termsOfServiceURL": "https://github.com/Mi6Sgit/imagine/blob/main/LICENSE",
         "defaultPrompt": [
           "Imagine this project. Show how a flying car could move between driving and flight.",
-          "Imagine this project from my brief. Compare two designs and show where the main interaction might fail.",
+          "Imagine a dining room that doubles as an office. Compare two layouts and show what could block the balcony.",
           "Reopen my saved Imagine brief and show which frames support the design recommendation."
         ],
         "brandColor": "#5339B3",
