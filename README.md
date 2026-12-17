@@ -4,6 +4,16 @@
 
 Imagine is an opt-in [Agent Skill](https://agentskills.io/) for exploring a design before building it. It reads the project brief, separates requirements from ideas the agent added, and saves a short visual brief with links to the media. In a later session, it can reopen the exact frames behind a recommendation.
 
+## What does a flying car look like?
+
+I typed `@Imagine a flying car`. Here’s how **GPT-6.3 Astra Pro** “imagined” it.
+
+![An orange sports car with four roof-mounted rotors hovering above a seaside landing pad at sunset.](docs/images/flying-car.webp)
+
+*Obviously, this isn’t how I imagined a flying car.*
+
+I never mentioned rotors. The model put four on the roof. **What did you picture?**
+
 ## Try it
 
 > $imagine Imagine this project. A museum audio guide has a hold-to-restart button. Visitors should be able to cancel by moving away. Show what happens if they move away just before the hold completes.
