@@ -1,0 +1,7 @@
+interface:
+  display_name: Imagine
+  short_description: Explore a project in five stills and two short clips
+  default_prompt: Imagine this project with $imagine and save the visuals and brief
+    for later.
+policy:
+  allow_implicit_invocation: false
