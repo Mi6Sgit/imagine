@@ -1,4 +1,4 @@
-# [Project] · Imagine · [date and revision] · [plan / simulated / observed / mixed]
+# [Project] · Imagine report · [date and revision] · [plan / simulated / observed / mixed]
 
 ## What I pictured
 

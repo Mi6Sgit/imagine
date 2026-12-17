@@ -45,11 +45,15 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return (self.folder / "visual-brief.md").read_text(encoding="utf-8")
 
-    def test_brief_links_all_assets_and_six_frames(self):
+    def test_default_report_links_five_pictures_two_videos_and_six_frames(self):
         result = self.prepare()
         self.assertEqual(result.returncode, 0, result.stderr)
         brief = (self.folder / "visual-brief.md").read_text(encoding="utf-8")
         self.assertNotIn("{{", brief)
+        self.assertIn("Imagine report", brief)
+        self.assertIn("## Pictures", brief)
+        self.assertIn("## Video notes", brief)
+        self.assertIn("## What to try next", brief)
         expected = list(STILLS)
         for stem, times in (("06-normal", NORMAL), ("07-interaction", INTERACTION)):
             expected.append(f"{stem}.mp4")

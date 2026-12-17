@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "imagine-visual-briefs",
   "version": "1.2.0",
-  "description": "Describe an idea, see how your AI pictures it and change what feels off before you build.",
+  "description": "Describe an idea and get five pictures, two short videos and a report showing how it could work.",
   "author": {
     "name": "Mi6Sgit",
     "url": "https://github.com/Mi6Sgit"
@@ -15,8 +15,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Imagine Visual Briefs",
-        "shortDescription": "Preview an idea before you build it",
-        "longDescription": "Describe an idea in a sentence. Imagine uses your project and references to show what it could look like or how it could work. Start with a picture, diagram or short clip. Point out what feels off and see the revision.\n\nTry asking how a page could scroll with your eyes. If the first version scrolls continuously, ask for one swipe per flick. You can also compare alternatives, request a plan or explore the idea in five pictures and two short clips.\n\nYour app supplies the media tools. Keep the saved notes and visuals together so you or another agent can revisit your choices.",
+        "shortDescription": "Five pictures, two videos and a report",
+        "longDescription": "Describe an idea in one sentence. By default, Imagine uses your project and references to deliver five pictures, two short videos and a report in the same response. The report links every visual, explains what the AI assumed and suggests what to try next.\n\nAsk how a page could scroll with your eyes. If the page scrolls continuously, try “Make it one swipe per flick.” Imagine updates the affected visuals and report while keeping the rest.\n\nYour app supplies the media tools. You can request a smaller set or a plan only. Keep the report and visuals together to revisit your choices.",
         "developerName": "Mi6Sgit",
         "category": "Creativity",
         "capabilities": ["Visualize an idea", "Compare design alternatives", "Review key moments", "Reopen a visual brief"],
@@ -27,7 +27,7 @@
         "defaultPrompt": [
           "Show me how I could scroll a page with my eyes.",
           "Show me two ways to fit a desk in my dining room and keep the balcony clear.",
-          "Reopen my saved Imagine brief. What did I choose and what is still open?"
+          "Reopen my saved Imagine report. What did I choose and what is still open?"
         ],
         "brandColor": "#5339B3",
         "brandColorDark": "#B8AEFF",

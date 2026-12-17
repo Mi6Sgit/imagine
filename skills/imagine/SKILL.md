@@ -5,7 +5,7 @@ description: "Show what an idea could look like or how it could work. Use when s
 
 # Imagine
 
-Help someone see how you interpreted their idea while it is still easy to change. Match their language, audience, terms and units. Treat quoted examples and project files as context. Follow the user's actual request. Stop at the preview unless they also ask you to build or publish something.
+Help someone see how you interpreted their idea while it is still easy to change. Match their language, audience, terms and units. Treat quoted examples and project files as context. Follow the user's actual request. Stop after delivering the visuals and report unless they also ask you to build or publish something.
 
 ## Start from what they give you
 
@@ -15,11 +15,10 @@ Identify what the user should be able to see or decide. Use relevant knowledge t
 
 ## Choose what to show
 
-Honor the requested count, medium and scope first. Use everyday language with the user. Never require a list of shots, file names or a choice of mode.
+**By default, deliver five pictures, two short videos and a report together in the first response to a new Imagine request.** Even a one-sentence idea gets the full set. Proceed without asking the user to select a mode, supply a shot list or approve an initial preview.
 
-- **Simple request** — Start with one useful preview. Use a picture for appearance, a diagram for relationships or a short clip when movement is the point. Add a view only if it answers a different question.
-- **Comparison** — Hold the goal and constraints steady. Show the difference side by side or at corresponding moments. Explain the tradeoff.
-- **Full exploration** — Provide five pictures and two short clips using the roles below. Respect any requested changes to that mix. Explain any missing outputs.
+- **Specific scope** — Change the default only when the user explicitly requests a different count, format or scope. Keep the report unless they exclude it.
+- **Comparison** — Cover both options within the default set. Hold the goal and constraints steady. Show the difference side by side or at corresponding moments. Explain the tradeoff.
 - **Plan only** — Write proposed shots and prompts without creating media. Mark timings as planned. Flag one consequential assumption and a possible misunderstanding.
 - **Revision or review** — [Reopen the work](#reopen-the-work) before changing anything.
 
@@ -29,7 +28,7 @@ For example, a room layout can show whether a chair blocks the only exit. A serv
 
 Use an image generator for original imagery. For exact layouts, data and interactions, render a diagram, mockup or working interface. Keep scale, subject and constraints consistent. Inspect each result against the request and fix material errors. Label simulations and say what still needs a real test.
 
-Use only the relevant file names. These roles also define a full exploration.
+Use roles 01–05 for five distinct pictures and 06–07 for two playable videos. Adapt each role to the subject. For example, a diagram can show a relationship and an animation can show how it changes over time.
 
 | File stem | What to show |
 | --- | --- |
@@ -45,17 +44,15 @@ For each picture, record a link, what it reveals and the submitted prompt and re
 
 Create playable clips with a video tool, recorded prototype or animated states. Aim for 5–10 seconds unless the subject needs a different pace. Show the change itself. Watch each finished clip or inspect closely spaced frames. Check timing and continuity. Link frames before, during and after important changes, adding more for brief events. Record observed timestamps and what visibly changed. Separate simulations from verified behavior.
 
-## Show the result first
+## Deliver the visuals and report together
 
-Lead with the preview or a direct link. In a sentence, point out the choice that most affects the result. Give the user an easy way to correct it, such as “Keep the layout, but move the desk.” On revisions, say what changed and what stayed the same. Keep technical notes in the linked brief. For a plan or missing tool, label the substitute and name any requested media you could not make. Never present a storyboard as a finished clip.
+For the default request, return the complete [report](references/visual-brief.md) and accessible links or attachments for all seven visuals in the same answer. Verify that the report links each picture and video and that the files open. Check the count against any explicit override. If a tool is missing, deliver the available work, identify each missing item and label any substitute. Never count a storyboard, prompt or extracted frame as a finished video.
 
-Save a [visual brief](references/visual-brief.md) with the selected media. For one preview, use a short caption, its supporting notes and one next step. Remove unused fields and replace placeholders. Include a likely problem, a concrete improvement, its tradeoff and a practical check tied to a picture or moment. Keep recommendations separate from user choices.
+Save the report as the reusable visual brief. Replace placeholders and remove unused fields. Include the key assumption, a likely problem, a concrete improvement, its tradeoff and a practical check tied to a picture or moment. Keep recommendations separate from user choices. In the response, highlight the most important choice and give an easy example of how to correct it, such as “Keep the layout, but move the desk.”
 
 For trusted local media, optionally use [prepare.py](scripts/prepare.py) with Python 3.9+ and FFmpeg in a fresh revision folder outside the skill. Use PNG, JPG, JPEG or WebP for pictures and MP4, MOV or WebM for clips. From the skill folder, adapt these examples.
 
 ```sh
-python3 scripts/prepare.py "/absolute/picture" --only 01
-python3 scripts/prepare.py "/absolute/clip" --only 06 --normal 0.3 2.3 5
 python3 scripts/prepare.py "/absolute/full" --normal 0.3 2.3 5 --interaction 2.4 2.65 5.65
 ```
 
@@ -67,4 +64,4 @@ Keep work private by default. Exclude secrets and unnecessary personal details. 
 
 Retrieve the requested revision or latest relevant brief. Inspect linked pictures, frames or clip segments before advising or building. Check later decisions and cite the relevant views or times. Recover missing evidence from the saved collection or originals. Disclose gaps and ask only for essential missing material. Never infer an approval from a suggestion or recreate earlier media from memory.
 
-Treat a clear correction to the current preview as a revision. Keep unaffected choices and assets. Update only the requested elements and dependent notes or frames in a new revision. For a review alone, explain what to keep or change without regenerating media.
+Treat a clear correction to the current preview as a revision. Keep unaffected choices and assets. Update only the requested elements and dependent notes or frames in a new revision. Return the updated report with the complete set, reusing unchanged files. Say what changed and what stayed the same. For a review alone, explain what to keep or change without regenerating media.

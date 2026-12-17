@@ -2,7 +2,9 @@
 
 **See what your AI thinks you mean before you build it.**
 
-Describe an idea in one sentence. Imagine turns it into a picture, diagram or short clip using your project and any references you share. Tell it what feels off and it revises the preview.
+Describe an idea in one sentence. Imagine uses your project and any references you share to show how it could look and work.
+
+**By default, you get five pictures, two short videos and a report in one response.** Tell Imagine what feels off and it revises the parts you want to change.
 
 [Install for ChatGPT or Codex](#install) · [Try an example](#try-it)
 
@@ -40,9 +42,13 @@ You can also try these ideas.
 - **A product** — “Show me how a market stall could fold into a suitcase.”
 - **An explanation** — “Why does the line keep growing when the cashier is busy? Show me with a diagram.”
 
-A simple request starts with **one preview**. Ask for **two versions** to compare, **a plan only** to skip media creation, or **a full exploration** for five pictures and two short clips. You can also specify a number or format.
+## What you get
 
-To continue later, share the saved [visual brief](skills/imagine/references/visual-brief.md) and media with the same AI or another agent. Try “Keep the swipe, but make it shorter.”
+- **Five pictures** show the idea, how it works, an alternative, a possible problem and a refinement.
+- **Two short videos** show the usual sequence and what changes in a different situation.
+- **One [report](skills/imagine/references/visual-brief.md)** links all seven visuals, explains the AI’s assumptions and points to specific moments worth reviewing.
+
+Want less? Ask for “just one diagram” or “a plan only.” To continue later, share the report and media with the same AI or another agent. Try “Keep the swipe, but make it shorter.”
 
 ## Install
 
