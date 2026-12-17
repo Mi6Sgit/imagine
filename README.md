@@ -40,7 +40,7 @@ You can also try these ideas.
 - **A product** — “Show me how a market stall could fold into a suitcase.”
 - **An explanation** — “Why does the line keep growing when the cashier is busy? Show me with a diagram.”
 
-Ask for **one preview** to start small. Ask for **two versions** to compare, **a plan only** to skip media creation, or **a full exploration** for five pictures and two short clips. You can also specify a number or format.
+A simple request starts with **one preview**. Ask for **two versions** to compare, **a plan only** to skip media creation, or **a full exploration** for five pictures and two short clips. You can also specify a number or format.
 
 To continue later, share the saved [visual brief](skills/imagine/references/visual-brief.md) and media with the same AI or another agent. Try “Keep the swipe, but make it shorter.”
 
@@ -48,7 +48,7 @@ To continue later, share the saved [visual brief](skills/imagine/references/visu
 
 ### ChatGPT plugin
 
-1. Open [Imagine-Visual-Briefs-1.1.0.zip](dist/Imagine-Visual-Briefs-1.1.0.zip) and choose **Download raw file**.
+1. Open [Imagine-Visual-Briefs-1.2.0.zip](dist/Imagine-Visual-Briefs-1.2.0.zip) and choose **Download raw file**.
 2. In ChatGPT on the web, use **Plugins → Add ZIP file** if available. Select the ZIP and review its contents.
 3. Start a new chat, select **Imagine** and describe your idea.
 

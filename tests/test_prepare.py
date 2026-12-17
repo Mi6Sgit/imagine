@@ -82,6 +82,24 @@ class PrepareTests(unittest.TestCase):
         self.assertNotIn("{{", draft)
         self.assertFalse((self.folder / "frames").exists())
 
+    def test_one_picture_preview(self):
+        draft = self.read_draft("--only", "01")
+        self.assertEqual(re.findall(r"\]\(([^)]+)\)", draft), [STILLS[0]])
+        self.assertNotIn("## Video notes", draft)
+        self.assertNotIn("{{", draft)
+        self.assertFalse((self.folder / "frames").exists())
+
+    def test_one_motion_preview(self):
+        draft = self.read_draft("--only", "06", "--normal", *NORMAL)
+        self.assertNotIn("## Pictures", draft)
+        self.assertNotIn("07-interaction", draft)
+        self.assertNotIn("{{", draft)
+        links = re.findall(r"\]\(([^)]+)\)", draft)
+        self.assertEqual(links[0], "06-normal.mp4")
+        self.assertEqual(len(links), 4)
+        for link in links:
+            self.assertTrue((self.folder / link).is_file())
+
     def test_single_clip_has_three_timestamp_bullets(self):
         draft = self.read_draft("--only", "07", "--interaction", *INTERACTION)
         self.assertNotIn("## Pictures", draft)

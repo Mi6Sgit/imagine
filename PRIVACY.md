@@ -1,6 +1,6 @@
 # Imagine Visual Briefs privacy policy
 
-Effective December 17, 2026 · Version 1.1.0 · Published by [Mi6Sgit](https://github.com/Mi6Sgit)
+Effective December 17, 2026 · Version 1.2.0 · Published by [Mi6Sgit](https://github.com/Mi6Sgit)
 
 ## What the plugin processes
 
