@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="478" viewBox="0 0 880 478" role="img" aria-labelledby="name explanation">
+  <title id="name">Two ways to scroll the same page with your eyes</title>
+  <desc id="explanation">On the left, looking near the bottom keeps the page moving until you look back to the center. On the right, each upward flick moves the page once, then the page stays still while you read.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #171832 }
+    .heading { font-size: 35px; font-weight: 700; letter-spacing: -1px }
+    .caption { font-size: 25px; fill: #414257 }
+    @media (prefers-reduced-motion: no-preference) {
+      .loop { animation: reset 8s linear -0.4s infinite }
+      .hold { animation: hold 8s linear -0.4s infinite }
+      .flick { animation: flick 8s ease-out -0.4s infinite }
+      .left { animation: left 8s ease-in-out -0.4s infinite }
+      .right { animation: right 8s ease-in-out -0.4s infinite }
+      .hint { animation: hint 8s ease-in-out -0.4s infinite }
+    }
+    @keyframes reset { 0%, 100% {opacity: 0} 4%, 96% {opacity: 1} }
+    @keyframes hold {
+      0%, 10% { transform: translateY(0) }
+      76%, 100% { transform: translateY(-408px) }
+    }
+    @keyframes left {
+      0%, 75% { transform: translateY(0) }
+      79%, 100% { transform: translateY(-101px) }
+    }
+    @keyframes flick {
+      0%, 12% { transform: translateY(0) }
+      22%, 36% { transform: translateY(-136px) }
+      46%, 60% { transform: translateY(-272px) }
+      70%, 100% { transform: translateY(-408px) }
+    }
+    @keyframes right {
+      0%, 9%, 33%, 57% { transform: translateY(0) }
+      14%, 18%, 38%, 42%, 62%, 66% { transform: translateY(-154px) }
+      78%, 100% { transform: translateY(-78px) }
+    }
+    @keyframes hint { 0%, 74% {opacity: 1} 77%, 100% {opacity: 0} }
+  </style>
+  <defs>
+    <clipPath id="screen"><rect width="298" height="307" rx="18"/></clipPath>
+    <clipPath id="scene"><rect width="258" height="116" rx="10"/></clipPath>
+    <g id="lines">
+      <path d="M5 141H151" stroke="#36394B" stroke-width="12" stroke-linecap="round"/>
+      <path d="M4 167H251M4 184H218M4 201H244M4 218H162" stroke="#D5D9E1" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="article">
+      <g transform="translate(20 20)">
+        <use xlink:href="#lines"/>
+        <g clip-path="url(#scene)">
+          <rect width="258" height="116" fill="#FFCE9C"/>
+          <circle cx="168" cy="47" r="30" fill="#FFF9D8"/>
+          <path fill="#ED754C" d="M0 86Q58 18 102 62T220 53L258 47V116H0Z"/>
+          <path fill="#853F61" d="M0 53Q38 49 86 75T198 82T258 67V116H0Z"/>
+          <path fill="#3D325B" d="M0 106Q74 76 125 96T258 81V116H0Z"/>
+        </g>
+      </g>
+      <g transform="translate(20 266)">
+        <use xlink:href="#lines"/>
+        <g clip-path="url(#scene)">
+          <rect width="258" height="116" fill="#9EDED7"/>
+          <circle cx="73" cy="48" r="31" fill="#FFFAD5"/>
+          <path fill="#4CA7AE" d="M0 80L60 49 113 70 181 24 258 72V116H0Z"/>
+          <path fill="#0D6873" d="M0 57L80 94 209 56 258 83V116H0Z"/>
+          <path fill="#194557" d="M0 102Q55 75 152 95T258 78V116H0Z"/>
+        </g>
+      </g>
+      <g transform="translate(20 512)">
+        <use xlink:href="#lines"/>
+        <g clip-path="url(#scene)">
+          <rect width="258" height="116" fill="#6356B8"/>
+          <circle cx="191" cy="47" r="30" fill="#FFFAD5"/>
+          <circle cx="180" cy="36" r="27" fill="#6356B8"/>
+          <path fill="#A695E9" d="M0 75L72 27 97 55 112 47 186 89 258 67V116H0Z"/>
+          <path fill="#403578" d="M0 81L82 69 135 87 258 53V116H0Z"/>
+          <path fill="#292151" d="M0 89Q56 71 129 94T258 72V116H0Z"/>
+        </g>
+      </g>
+    </g>
+    <g id="page">
+      <rect x="-6" y="-6" width="310" height="319" rx="24" fill="#23263C"/>
+      <rect width="298" height="307" rx="18" fill="#FFF"/>
+    </g>
+    <g id="gaze">
+      <circle r="33" fill="currentColor" opacity=".18"/>
+      <circle r="21" fill="currentColor" stroke="#FFF" stroke-width="4"/>
+      <path d="M-15 0Q0 -20 15 0Q0 20 -15 0" fill="white"/>
+      <circle r="6.5" fill="currentColor"/>
+    </g>
+    <path id="arrow" d="M0 0V33M-10 23L0 33 10 23" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none"/>
+  </defs>
+  <rect width="434" height="478" rx="30" fill="#EEEAFD"/>
+  <rect x="446" width="434" height="478" rx="30" fill="#DCF5EE"/>
+  <g class="heading">
+    <text x="217" y="55">Look down</text>
+    <text x="663" y="55">Flick up</text>
+  </g>
+  <g class="caption">
+    <text x="217" y="94">Keep scrolling</text>
+    <text x="663" y="94">One swipe per flick</text>
+  </g>
+  <g transform="translate(68 132)" color="#5C34BC">
+    <use xlink:href="#page"/>
+    <g clip-path="url(#screen)" class="loop">
+      <g class="hold"><use xlink:href="#article"/></g>
+      <g transform="translate(149 254)">
+        <g class="left"><use xlink:href="#gaze"/></g>
+      </g>
+      <g class="hint"><use xlink:href="#arrow" x="149" y="182"/></g>
+    </g>
+  </g>
+  <g transform="translate(514 132)" color="#006F63">
+    <use xlink:href="#page"/>
+    <g clip-path="url(#screen)" class="loop">
+      <g class="flick"><use xlink:href="#article"/></g>
+      <g transform="translate(149 232)">
+        <g class="right"><use xlink:href="#gaze"/></g>
+      </g>
+      <g class="hint"><use xlink:href="#arrow" transform="translate(149 168) rotate(180)"/></g>
+    </g>
+  </g>
+</svg>
