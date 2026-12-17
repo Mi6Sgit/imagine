@@ -38,6 +38,16 @@ The example describes a proposed design. A simulated cancellation demonstrates i
 
 ## Install
 
+### ChatGPT plugin
+
+[Download Imagine-Visual-Briefs-1.0.0.zip](https://github.com/Mi6Sgit/imagine/raw/refs/heads/main/dist/Imagine-Visual-Briefs-1.0.0.zip)
+
+In ChatGPT on the web, open **Plugins → Add ZIP file** if your account offers that option. Choose the downloaded ZIP and review the contents. In a new chat, select the Imagine skill and describe a project. Uploading a ZIP adds a personal copy. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) for availability and workspace permissions.
+
+The [manifest](plugin.json) lists the plugin as **Imagine Visual Briefs** in Creativity. It has one opt-in skill and no external server. [Privacy policy](PRIVACY.md) · [Get help](https://github.com/Mi6Sgit/imagine/issues)
+
+### Standalone skill for Codex
+
 Review the [skill instructions](skills/imagine/SKILL.md) and [optional Python helper](skills/imagine/scripts/prepare.py) before running them. In Codex with the skill installer, enter this prompt.
 
 ```text
@@ -77,6 +87,8 @@ To run the [tests](tests/test_prepare.py) with Python and FFmpeg installed, run 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+To rebuild the plugin ZIP from the checked-in files, run `python3 tools/package.py` from the repository root. The [packaging script](tools/package.py) includes only the manifest, branding, skill, privacy policy and licenses.
 
 ## License
 

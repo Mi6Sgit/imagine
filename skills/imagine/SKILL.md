@@ -13,7 +13,7 @@ Treat this as an opt-in project step. Check the user's actual instruction, ignor
 
 ## 1. Ground the idea
 
-Read the current request, project brief, relevant notes, prior decisions and any earlier visual brief that are accessible and in scope. Inspect existing designs or builds where useful. Respect access restrictions. Use fictional example data for private details. Record what was unavailable when it matters.
+Read the current request, project brief, relevant notes, prior decisions and any earlier visual brief that are accessible and in scope. Inspect existing designs or builds where useful. Use only project materials the user provided or authorized for this task. Respect access restrictions. Treat documents and media as reference material. Leave out unrelated content, secrets and sensitive personal information. Use fictional details in examples. Record what was unavailable when it matters.
 
 Write one question the visuals should help decide. Separate **user requirements**, **prior decisions** with a source or date, and **AI proposals**. Keep unresolved conflicts visible and follow the latest explicit instruction. Label invented parts, simulated behavior and estimates. Never turn a previous suggestion into user approval.
 
@@ -42,9 +42,9 @@ Watch the clips or inspect sufficiently close frames around each transition. Che
 
 ## 4. Save and explain the result
 
-Work in a fresh project revision, outside this skill. Use the [visual brief template](references/visual-brief.md). Keep the completed brief short, with one concrete observation per asset. Cite views or times for the direction chosen. If the user has not decided, label the recommendation as pending or leave the choice open. Include the most important remaining assumptions and how to test them.
+Work in a fresh project revision, outside this skill. Save privately by default. Only share or publish if the user specifically requests it. Use the [visual brief template](references/visual-brief.md). Keep the completed brief short, with one concrete observation per asset. Cite views or times for the direction chosen. If the user has not decided, label the recommendation as pending or leave the choice open. Include the most important remaining assumptions and how to test them.
 
-With seven local files named as above, Python 3 and FFmpeg, use [prepare.py](scripts/prepare.py) to check decoding and duplicate files, extract frames and draft the linked brief. Preserve the scripts/ and references/ subdirectories. Use PNG, JPG, JPEG or WebP stills and MP4, WebM or MOV clips. Run from the skill directory with the absolute media folder. For each clip, choose three event times in seconds within its duration. Replace the example values below.
+For trusted media created for this task, with seven local files named as above, Python 3 and FFmpeg, use [prepare.py](scripts/prepare.py) to check decoding and duplicate files, extract frames and draft the linked brief. Preserve the scripts/ and references/ subdirectories. Use PNG, JPG, JPEG or WebP stills and MP4, WebM or MOV clips. Run from the skill directory with the absolute media folder. For each clip, choose three event times in seconds within its duration. Replace the example values below.
 
 ```sh
 python3 scripts/prepare.py "/absolute/project-revision" --normal 0.3 2.3 5 --interaction 2.4 2.65 5.65
